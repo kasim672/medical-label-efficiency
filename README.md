@@ -3,10 +3,54 @@
 [![tests](https://github.com/kasim672/medical-label-efficiency/actions/workflows/tests.yml/badge.svg)](https://github.com/kasim672/medical-label-efficiency/actions/workflows/tests.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 [![python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/)
+![status: pipeline and protocol, no experiments run](https://img.shields.io/badge/status-pipeline%20and%20protocol%2C%20no%20experiments%20run-orange)
 
-This repository prepares a controlled comparison of pretrained image encoders (ImageNet ResNet-50 and ViT-S/16, DINOv2 ViT-S/14 and ViT-B/14, BiomedCLIP, and RETFound) on two small medical image classification tasks: diabetic retinopathy grading (RetinaMNIST) and skin-lesion classification (DermaMNIST). Each encoder is evaluated with a linear probe and with full fine-tuning on 1 %, 5 %, 10 % and 100 % of the training labels. The repository also contains a class-conditional diffusion model for label-fair augmentation of minority classes, and saliency tools (Grad-CAM, attention rollout) with deletion and insertion faithfulness tests.
+This repository prepares a controlled comparison of pretrained image encoders on two small medical image classification tasks: diabetic retinopathy grading (RetinaMNIST) and skin-lesion classification (DermaMNIST). Each encoder is evaluated with a linear probe and with full fine-tuning on 1 %, 5 %, 10 % and 100 % of the training labels. The repository also contains a class-conditional diffusion model for label-fair augmentation of minority classes, a driver for the four augmentation arms of hypothesis H4, and saliency tools (Grad-CAM, attention rollout) with deletion and insertion faithfulness tests. The data pipeline, models, evaluation code and drivers are implemented and tested. No experiment has been run, so no results are reported.
 
-**Status: data pipeline, models and evaluation code are implemented and tested. Experiments have not been run yet, so no results are reported.**
+## At a glance
+
+| | |
+|---|---|
+| Research question | How much do domain-specific and general foundation encoders improve over ImageNet transfer when only 1 to 10 % of the training labels are used? Does label-fair generative augmentation help minority classes? |
+| Data | RetinaMNIST (1,080 / 120 / 400 images, 5 grades) and DermaMNIST (7,007 / 1,003 / 2,005 images, 7 classes), MedMNIST+ v3.0 |
+| Methods | Linear probe and full fine-tuning of ResNet-50, ViT-S/16, DINOv2 ViT-S/14 and ViT-B/14, BiomedCLIP and RETFound; class-conditional DDPM augmentation; Grad-CAM and attention rollout |
+| Status | Pipeline, models, evaluation code, protocol and the H4 augmentation driver are implemented and tested. No experiment has been run. RETFound weights are not available locally. |
+| Hardware used | Development and throughput measurements on one NVIDIA RTX 4060 8 GB laptop GPU. The planned core runs target the same GPU (about 24 GPU hours) |
+
+![Class counts per split](figures/class_distribution.png)
+
+Figure: images per class in the official train, validation and test splits of both datasets (log axis). The imbalance (7.4 to 1 for RetinaMNIST, 58.7 to 1 for DermaMNIST) is the main reason for using label-fair subsets and balanced-accuracy as the primary metric.
+
+## Contents
+
+1. [Quick start](#quick-start)
+2. [Research questions and pre-registered hypotheses](#1-research-questions-and-pre-registered-hypotheses)
+3. [Motivation](#2-motivation)
+4. [What this repository provides](#3-what-this-repository-provides)
+5. [Data](#4-data)
+6. [Methods](#5-methods)
+7. [Planned experiments](#6-planned-experiments)
+8. [Validity and limitations](#7-validity-and-limitations)
+9. [Ethics statement](#8-ethics-statement)
+10. [Reproduce](#9-reproduce)
+11. [Repository structure](#10-repository-structure)
+12. [References and licences](#11-references-and-licences)
+13. [Citation and licence](#12-citation-and-licence)
+
+## Quick start
+
+```bash
+git clone https://github.com/kasim672/medical-label-efficiency.git
+cd medical-label-efficiency
+python3.11 -m venv .venv && source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128   # CPU build: .../whl/cpu
+pip install -r requirements.txt
+python scripts/download_data.py                              # about 1.7 GB, verifies size and MD5
+python -m pytest -q -m "not integration"                     # needs no weights or GPU; data tests skip without data
+scripts/run_linear_probe.sh --backbones dinov2_vits14 --datasets retinamnist   # first experiment (E1), bash; not run yet
+```
+
+The experiment scripts are bash scripts. On Windows use WSL2, or call the Python module they wrap (`python -m src.train.run_probe --help`). Experiments are listed in [Planned experiments](#6-planned-experiments) and the full command list is in [Reproduce](#9-reproduce).
 
 ## 1. Research questions and pre-registered hypotheses
 
@@ -173,7 +217,7 @@ python scripts/download_data.py
 Tests (no data, weights or GPU needed; data-dependent tests skip):
 
 ```bash
-python -m pytest -q
+python -m pytest -q -m "not integration"
 ```
 
 Smoke test (2 optimisation steps on 8 real images; not a result): `python scripts/smoke_test.py --stage all`.
