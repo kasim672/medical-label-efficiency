@@ -1,0 +1,44 @@
+# Class-conditional DDPM at 64x64. Values are defaults for scripts/train_generative.sh.
+# No result in this repository was produced with these settings yet.
+model:
+  base_channels: 64
+  channel_mults: [1, 2, 2, 4]
+  num_res_blocks: 2
+  attn_resolutions: [16, 8]
+  image_size: 64
+  dropout: 0.1
+diffusion:
+  timesteps: 1000
+  schedule: cosine
+  p_uncond: 0.1          # label dropout for classifier-free guidance
+train:
+  batch_size: 64
+  lr: 2.0e-4
+  weight_decay: 0.0
+  grad_clip: 1.0
+  ema_decay: 0.999
+  amp: true              # bfloat16 autocast on CUDA
+  max_steps: 20000
+  checkpoint_every: 2000
+  num_workers: 2
+  seed: 0
+  hflip: true            # horizontal flip only; no colour augmentation
+sampling:
+  guidance: 2.0
+  steps: 100             # strided DDIM, eta 0
+  eta: 0.0
+datasets:
+  retinamnist:
+    minority_rule: below_median_count
+    hflip: false   # fundus anatomy has a fixed layout; no flips   # classes with fewer train images than the median class
+  dermamnist:
+    minority_rule: below_median_count
+    hflip: true
+evaluation:
+  fid_feature: 2048
+  kid_subset_size: 100
+  kid_subsets: 50
+  samples_per_class: 500
+augmentation:
+  synthetic_per_class_target: match_largest   # fill each minority class up to the largest class count
+  max_synthetic_ratio: 5.0                    # cap synthetic / real count per class

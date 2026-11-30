@@ -1,0 +1,28 @@
+# Data configuration for the MedMNIST+ subsets used in this repository.
+# Source record: https://zenodo.org/records/10519652 (MedMNIST+ v3.0, DOI 10.5281/zenodo.10519652)
+# File sizes and MD5 values were read from the Zenodo record API on 2026-11-30.
+root: data
+raw_dir: data/raw
+splits_dir: data/splits
+zenodo_record: "10519652"
+datasets:
+  retinamnist:
+    source: DeepDRiD
+    licence: CC BY 4.0
+    task: ordinal-regression
+    n_samples: {train: 1080, val: 120, test: 400}
+    files:
+      "224": {name: retinamnist_224.npz, bytes: 127992567, md5: eae7e3b6f3fcbda4ae613ebdcbe35348}
+      "64": {name: retinamnist_64.npz, bytes: 13200879, md5: afda852cc34dcda56f86ad2b2457dbcc}
+  dermamnist:
+    source: HAM10000
+    licence: CC BY-NC 4.0
+    task: multi-class
+    n_samples: {train: 7007, val: 1003, test: 2005}
+    files:
+      "224": {name: dermamnist_224.npz, bytes: 1091112502, md5: 8974907d8e169bef5f5b96bc506ae45d}
+      "128": {name: dermamnist_128.npz, bytes: 372579947, md5: 2defd784463fa5243564e855ed717de1}
+      "64": {name: dermamnist_64.npz, bytes: 100130190, md5: b70a2f5635c6199aeaa28c31d7202e1f}
+label_fractions: [0.01, 0.05, 0.10, 1.0]
+seeds: [0, 1, 2]
+download_budget_bytes: 1500000000

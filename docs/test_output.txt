@@ -1,0 +1,13 @@
+........................................................................ [ 53%]
+...............................................................          [100%]
+=============================== warnings summary ===============================
+tests/test_generative.py::test_fid_kid_runs_with_cached_inception_weights
+  <venv>/lib/python3.11/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: Metric `Kernel Inception Distance` will save all extracted features in buffer. For large datasets this may lead to large memory footprint.
+    warnings.warn(*args, **kwargs)
+
+tests/test_metrics.py::test_f1_counts_predicted_but_absent_class
+  <venv>/lib/python3.11/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+    warnings.warn("y_pred contains classes not in y_true")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+135 passed, 1 deselected, 2 warnings in 16.09s

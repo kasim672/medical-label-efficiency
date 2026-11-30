@@ -1,0 +1,89 @@
+[
+ {
+  "name": "resnet50_in1k",
+  "hf_repo": "timm/resnet50.a1_in1k",
+  "licence": "apache-2.0",
+  "status": "loaded",
+  "params": 23508032,
+  "params_m": 23.51,
+  "output_shape": [
+   2,
+   2048
+  ],
+  "feat_dim_matches_spec": true,
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "note": "timm create_model(pretrained, num_classes=0); classifier dropped on load"
+ },
+ {
+  "name": "vits16_in21k",
+  "hf_repo": "timm/vit_small_patch16_224.augreg_in21k_ft_in1k",
+  "licence": "apache-2.0",
+  "status": "loaded",
+  "params": 21665664,
+  "params_m": 21.67,
+  "output_shape": [
+   2,
+   384
+  ],
+  "feat_dim_matches_spec": true,
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "note": "timm create_model(pretrained, num_classes=0); classifier dropped on load"
+ },
+ {
+  "name": "dinov2_vits14",
+  "hf_repo": "timm/vit_small_patch14_dinov2.lvd142m",
+  "licence": "apache-2.0",
+  "status": "loaded",
+  "params": 21628800,
+  "params_m": 21.63,
+  "output_shape": [
+   2,
+   384
+  ],
+  "feat_dim_matches_spec": true,
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "note": "timm create_model(pretrained, num_classes=0); classifier dropped on load"
+ },
+ {
+  "name": "dinov2_vitb14",
+  "hf_repo": "timm/vit_base_patch14_dinov2.lvd142m",
+  "licence": "apache-2.0",
+  "status": "loaded",
+  "params": 85724928,
+  "params_m": 85.72,
+  "output_shape": [
+   2,
+   768
+  ],
+  "feat_dim_matches_spec": true,
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "note": "timm create_model(pretrained, num_classes=0); classifier dropped on load"
+ },
+ {
+  "name": "biomedclip_vitb16",
+  "hf_repo": "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+  "licence": "mit",
+  "status": "loaded",
+  "params": 85798656,
+  "params_m": 85.8,
+  "output_shape": [
+   2,
+   768
+  ],
+  "feat_dim_matches_spec": true,
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "note": "open_clip.create_model_from_pretrained; vision tower trunk only"
+ },
+ {
+  "name": "retfound_vitl16",
+  "hf_repo": "YukunZhou/RETFound_mae_natureCFP",
+  "licence": "UNVERIFIED for weights; the code repository is CC BY-NC 4.0",
+  "status": "not_loaded",
+  "reason": "RETFound weights are gated and not bundled. Pass weights=<path to RETFound_mae_natureCFP.pth>."
+ }
+]

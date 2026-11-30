@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Label-efficient retinal grading and skin-lesion classification with pretrained image encoders"
+type: software
+authors:
+  - family-names: Ghanchi
+    given-names: Kasim
+repository-code: "https://github.com/kasim672/medical-imaging-foundation-model-label-efficiency"
+license: MIT
+date-released: "2026-11-30"
+version: "0.1.0"
+abstract: "Code, protocol and documentation for comparing pretrained image encoders on RetinaMNIST and DermaMNIST at 1, 5, 10 and 100 percent of the training labels. No experimental results are included in this release."
+keywords:
+  - label efficiency
+  - medical image classification
+  - diabetic retinopathy
+  - skin lesion classification
+  - linear probe
