@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Ghanchi
     given-names: Kasim
-repository-code: "https://github.com/kasim672/medical-imaging-foundation-model-label-efficiency"
+repository-code: "https://github.com/kasim672/medical-label-efficiency"
 license: MIT
 date-released: "2026-11-30"
 version: "0.1.0"
