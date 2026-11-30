@@ -139,9 +139,14 @@ class AugmentedTrainSet(Dataset):
 
     def __getitem__(self, i: int):
         if i < self.n_real:
-            return self.base[int(self.indices[i])]
+            img, label, meta = self.base[int(self.indices[i])]
+            return img, label, {**meta, "is_synthetic": False}
         j = i - self.n_real
         img = Image.fromarray(self.bank.images[j]).resize((self.size, self.size), Image.BICUBIC)
         label = int(self.bank.labels[j])
-        meta = {"image_id": f"synthetic_{j:06d}", "is_synthetic": True, "split": "train"}
+        names = getattr(self.base, "names", None)
+        # same keys as the real items, so that the default collate function can batch both
+        meta = {"image_id": f"synthetic_{j:06d}", "index": -1, "split": "train", "size": self.size,
+                "dataset": getattr(self.base, "name", ""), "source": "synthetic",
+                "class_name": names[label] if names else str(label), "is_synthetic": True}
         return (self.transform(img) if self.transform else img), label, meta

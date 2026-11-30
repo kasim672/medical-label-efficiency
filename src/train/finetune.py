@@ -22,7 +22,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch.utils.data import DataLoader, Dataset, RandomSampler
+from torch.utils.data import DataLoader, Dataset, RandomSampler, WeightedRandomSampler
 
 from src.eval.metrics import (apply_temperature, bootstrap_ci, compute_metrics, fit_temperature, macro_f1,
                               run_summary)
@@ -135,9 +135,14 @@ def train_step(model, batches, loss_fn, optimiser, scheduler, device, amp: str =
     return total
 
 
-def _micro_batches(ds: Dataset, micro: int, n_micro: int, seed: int, num_workers: int) -> Iterator:
+def _micro_batches(ds: Dataset, micro: int, n_micro: int, seed: int, num_workers: int,
+                   sample_weights: Optional[np.ndarray] = None) -> Iterator:
     g = torch.Generator().manual_seed(seed)
-    sampler = RandomSampler(ds, replacement=False, num_samples=n_micro * micro, generator=g)
+    if sample_weights is None:
+        sampler = RandomSampler(ds, replacement=False, num_samples=n_micro * micro, generator=g)
+    else:  # class-balanced oversampling: draw with replacement in proportion to the weights
+        sampler = WeightedRandomSampler(torch.as_tensor(sample_weights, dtype=torch.double), n_micro * micro,
+                                        replacement=True, generator=g)
     return iter(DataLoader(ds, batch_size=micro, sampler=sampler, drop_last=True, num_workers=min(num_workers, 2)))
 
 
@@ -149,7 +154,8 @@ def _calibrated(y, probs, t) -> dict:
 def finetune(model: nn.Module, train_ds: Dataset, val_ds: Dataset, test_ds: Dataset, train_labels: np.ndarray,
              n_classes: int, ordinal: bool, cfg: dict, device: str, checkpoint_dir: str | Path,
              output_dir: str | Path, micro_batch: int, seed: int = 0, loss_kind: str = "ce",
-             val_indices: Optional[np.ndarray] = None, save_checkpoint: bool = True) -> dict:
+             val_indices: Optional[np.ndarray] = None, save_checkpoint: bool = True,
+             sample_weights: Optional[np.ndarray] = None) -> dict:
     """Fine-tune and evaluate. ``val_ds`` is the full official validation split; ``val_indices`` selects the
     subset at the same fraction and seed (None means the full split, which is only right at fraction 1.0)."""
     out_dir, ck_dir = Path(output_dir), Path(checkpoint_dir)
@@ -171,7 +177,7 @@ def finetune(model: nn.Module, train_ds: Dataset, val_ds: Dataset, test_ds: Data
     opt = build_optimiser(model, cfg["base_lr"], cfg["weight_decay"], tuple(cfg.get("betas", (0.9, 0.999))), layer_decay)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: warmup_cosine(s, steps, warmup))
     scaler = torch.amp.GradScaler("cuda") if cfg.get("amp") == "fp16" and device != "cpu" else None
-    it = _micro_batches(train_ds, micro_batch, steps * accum, seed, cfg.get("num_workers", 2))
+    it = _micro_batches(train_ds, micro_batch, steps * accum, seed, cfg.get("num_workers", 2), sample_weights)
     val_idx = np.arange(len(val_ds)) if val_indices is None else np.asarray(val_indices)
     eval_every = cfg.get("eval_every") or max(1, steps // 10)
     sub_val = torch.utils.data.Subset(val_ds, val_idx.tolist())
@@ -196,6 +202,7 @@ def finetune(model: nn.Module, train_ds: Dataset, val_ds: Dataset, test_ds: Data
     result = {
         "protocol": "last checkpoint, no selection", "steps": steps, "micro_batch": micro_batch, "accumulation": accum,
         "base_lr": cfg["base_lr"], "layer_decay": layer_decay, "loss": loss_kind, "seed": seed,
+        "sampler": "class_balanced_with_replacement" if sample_weights is not None else "uniform_without_replacement",
         "n_train": int(len(train_ds)), "n_val_subset": int(len(val_idx)), "n_val_full": int(len(val_ds)),
         "train_seconds": train_seconds, "history": history,
         "val_subset": run_summary(yv_sub, pv_sub, ordinal), "val_full": run_summary(yv_full, pv_full, ordinal),

@@ -120,9 +120,9 @@ GPU times are lower bounds for one RTX 4060 8 GB. They multiply the measured fin
 | E2 Fine-tuning, cross-entropy | Q1 | 6 encoders x 2 datasets x 4 fractions x 3 seeds = 144 runs | about 15 h (of which RETFound about 8.9 h) |
 | E3 Loss variants | exploratory | class-balanced and focal loss at 1 % and 10 % | about 5 h (RETFound about 3.0 h) |
 | E4 Interpretability | Q2 | 100 images per dataset, 2 methods, 3 random orders, 10 % and 100 % fractions | about 8 h, from inference throughput |
-| E5 Generative augmentation | Q3, H4 | 18 DDPMs at 20,000 steps, then classifier arms | about 36 h for the generators (2.0 h each at 177 img/s), classifier arms not included |
+| E5 Generative augmentation | Q3, H4 | 18 DDPMs at 20,000 steps, then classifier arms 1 to 4 (`src/train/run_augmentation.py`; core plan: 6 DDPMs at 10,000 steps, 2 encoders x 2 datasets x 3 seeds x 4 arms = 48 runs) | about 36 h for the full set of generators (2.0 h each at 177 img/s). Core plan: 6.0 h for the generators, about 0.6 h for the 48 classifier runs (777,600 images; 0.60 h from the measured fine-tuning throughput) and about 0.1 h to sample the banks (estimate; sampling speed is not measured) |
 
-Not yet written: the driver for the augmentation arms of E5 (the components exist in `src/generative`). The learning-rate search adds 3 runs per encoder at the 100 % fraction, which the table does not include.
+The learning-rate search adds 3 runs per encoder at the 100 % fraction, which the table does not include.
 
 The full protocol is about 65 GPU hours with RETFound and the generators (about 88 h with an assumed overhead factor of 1.3). Without RETFound the fine-tuning part is about 8 h shorter.
 
@@ -144,7 +144,7 @@ H1 and H3 need the RETFound weights, which are gated and 3.95 GB, so they are no
 
 ### Drivers
 
-`python -m src.interpret.run_interpret` runs the faithfulness and sanity analysis on one fine-tuned checkpoint (E4), and `python -m src.eval.compare` computes the paired difference, bootstrap interval and decision rule of protocol section 10 from saved test probabilities. Both are tested on synthetic data only. The driver for the classifier arms of E5 (generate a synthetic bank, train arms 1 to 4) is not written yet; its components are in `src/generative` and `src/train`.
+`python -m src.interpret.run_interpret` runs the faithfulness and sanity analysis on one fine-tuned checkpoint (E4), and `python -m src.eval.compare` computes the paired difference (balanced accuracy, or macro-F1 with `--metric macro_f1` for H4), bootstrap interval and decision rule of protocol section 10 from saved test probabilities. Both are tested on synthetic data only. `python -m src.train.run_augmentation` (E5) loads a trained generator, samples a synthetic bank for the minority classes with its provenance (dataset, fraction, seed, hash of the labelled subset, generator steps, guidance, sampling steps), builds the training set of each of arms 1 to 4 (protocol section 11 and amendment A10) and trains the classifier with the fine-tuning code. It writes `test_metrics.json`, `test_probs.npz` and `arm_info.json` per run, the same metric set and layout as `run_finetune`. It refuses a bank that holds a validation or test image or comes from a generator trained on another subset, skips arm 4 with a `SKIP` line when the generator checkpoint is missing, and `--dry-run` prints the planned runs. It is tested with tiny models on synthetic data only (2-step smoke run per arm).
 
 ## 7. Validity and limitations
 
@@ -185,7 +185,9 @@ scripts/run_linear_probe.sh --backbones dinov2_vits14 --datasets retinamnist    
 scripts/run_finetune.sh dinov2_vits14 retinamnist 1.0 0 ce --lr-search            # E2, learning-rate grid (fraction 1.0, seed 0)
 scripts/run_finetune.sh dinov2_vits14 retinamnist 0.1 0 ce --lr <chosen>          # E2
 scripts/run_finetune.sh dinov2_vits14 retinamnist 0.1 0 class_balanced --lr <chosen>  # E3
-scripts/train_generative.sh retinamnist 0.1 0 outputs/generative                  # E5
+scripts/train_generative.sh retinamnist 0.1 0 outputs/generative                  # E5, generator
+GEN=outputs/generative scripts/run_augmentation.sh retinamnist 0 --lr vits16_in21k=<chosen> dinov2_vits14=<chosen>   # E5, arms 1 to 4
+scripts/run_augmentation.sh retinamnist 0 --dry-run                               # E5, print the planned runs
 python -m src.interpret.run_interpret --backbone dinov2_vits14 --dataset retinamnist --checkpoint <run>/last.pt --output <out>.json   # E4
 python -m src.eval.compare --a '<runs A>/test_probs.npz' --b '<runs B>/test_probs.npz' --ordinal   # paired comparison
 python -m src.train.benchmark --steps 20                                          # throughput

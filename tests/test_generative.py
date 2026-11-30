@@ -100,7 +100,7 @@ def test_augmented_train_set_contents_and_provenance():
     assert len(ds) == 7
     img, lab, meta = ds[4]
     assert img.size == (32, 32) and lab == 1 and meta["is_synthetic"]
-    assert "is_synthetic" not in ds[0][2]
+    assert ds[0][2]["is_synthetic"] is False
     with pytest.raises(ValueError, match="provenance"):
         AugmentedTrainSet(_Base("train"), [0], _bank(), expected_subset={"seed": 1})
 

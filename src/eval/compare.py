@@ -40,22 +40,22 @@ def load_runs(pattern: str) -> tuple[np.ndarray, list[np.ndarray]]:
     return y, probs
 
 
-def seed_std(y: np.ndarray, probs_by_seed: Sequence[np.ndarray], ordinal: bool = False) -> float:
+def seed_std(y: np.ndarray, probs_by_seed: Sequence[np.ndarray], ordinal: bool = False, metric: str = METRIC) -> float:
     """Sample standard deviation (ddof=1) of the metric over seeds; nan with fewer than two seeds."""
-    vals = [compute_metrics(y, p, ordinal)[METRIC] for p in probs_by_seed]
+    vals = [compute_metrics(y, p, ordinal)[metric] for p in probs_by_seed]
     return float(np.std(vals, ddof=1)) if len(vals) > 1 else float("nan")
 
 
 def paired_comparison(y: np.ndarray, probs_a: Sequence[np.ndarray], probs_b: Sequence[np.ndarray],
                       ordinal: bool = False, min_diff: float = MIN_DIFF,
-                      n_boot: int = BOOTSTRAP_RESAMPLES) -> dict:
-    ci = bootstrap_seed_mean(y, probs_a, (METRIC,), ordinal, n_boot, other_probs_by_seed=probs_b)[METRIC]
+                      n_boot: int = BOOTSTRAP_RESAMPLES, metric: str = METRIC) -> dict:
+    ci = bootstrap_seed_mean(y, probs_a, (metric,), ordinal, n_boot, other_probs_by_seed=probs_b)[metric]
     d, lo, hi = ci
-    std_a, std_b = seed_std(y, probs_a, ordinal), seed_std(y, probs_b, ordinal)
+    std_a, std_b = seed_std(y, probs_a, ordinal, metric), seed_std(y, probs_b, ordinal, metric)
     larger_std = float(np.nanmax([std_a, std_b])) if not (np.isnan(std_a) and np.isnan(std_b)) else float("nan")
     excludes_zero = lo > 0 or hi < 0
     exceeds_std = bool(d > larger_std) if not np.isnan(larger_std) else False
-    return {"metric": METRIC, "d": d, "ci95": [lo, hi], "n_seeds_a": len(probs_a), "n_seeds_b": len(probs_b),
+    return {"metric": metric, "d": d, "ci95": [lo, hi], "n_seeds_a": len(probs_a), "n_seeds_b": len(probs_b),
             "seed_std_a": std_a, "seed_std_b": std_b, "min_diff": min_diff,
             "supported": bool(d >= min_diff and excludes_zero and exceeds_std)}
 
@@ -65,6 +65,8 @@ def main() -> None:
     ap.add_argument("--a", required=True, help="glob of test_probs.npz files of the first model (one per seed)")
     ap.add_argument("--b", required=True, help="glob of test_probs.npz files of the second model")
     ap.add_argument("--ordinal", action="store_true", help="RetinaMNIST (adds the ordinal metrics)")
+    ap.add_argument("--metric", default=METRIC, choices=["balanced_accuracy", "macro_f1"],
+                    help="balanced_accuracy for H1 to H3 (min-diff 0.03); macro_f1 for H4 (use --min-diff 0.02)")
     ap.add_argument("--min-diff", type=float, default=MIN_DIFF)
     ap.add_argument("--n-boot", type=int, default=BOOTSTRAP_RESAMPLES)
     a = ap.parse_args()
@@ -72,7 +74,7 @@ def main() -> None:
     yb, pb = load_runs(a.b)
     if not np.array_equal(ya, yb):
         raise SystemExit("the two models were evaluated on different test labels")
-    print(json.dumps(paired_comparison(ya, pa, pb, a.ordinal, a.min_diff, a.n_boot), indent=1))
+    print(json.dumps(paired_comparison(ya, pa, pb, a.ordinal, a.min_diff, a.n_boot, a.metric), indent=1))
 
 
 if __name__ == "__main__":

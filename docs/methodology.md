@@ -2,7 +2,7 @@
 
 This document describes what the code does. The pre-registered design, hypotheses and decision rules are in `experimental_protocol.md`, which takes precedence where the two differ. Where code and protocol differ, section 15 of the protocol lists the difference and the amendment log records how it was closed.
 
-No experiment has been run.
+No experiment has been run. The augmentation driver and its tests use synthetic data and tiny models only.
 
 ## 1. Data and label subsets
 
@@ -51,6 +51,14 @@ No experiment has been run.
 - Minority classes are those with fewer labelled images than the median class. The synthetic count per class is `min(largest_count - n, 5 * n)`.
 - `AugmentedTrainSet` refuses to wrap any split other than train and checks the provenance of the synthetic bank.
 - Quality: per-class KID with Inception-v3 features, FID on pooled classes only, nearest-neighbour memorisation check.
+- `src/train/run_augmentation.py` and `src/train/arms.py` build and train the four classifier arms of hypothesis H4 at one label fraction (10 % in the core plan), for one dataset, seed and encoder at a time:
+  1. real subset only, uniform sampling, no augmentation;
+  2. real subset with a class-balanced sampler (probability proportional to 1 / class count, with replacement), no augmentation;
+  3. real subset with the classical augmentation of section 4 of this document only;
+  4. real subset plus a synthetic bank for the minority classes (regime G1), uniform sampling, no classical augmentation. Each minority class is filled to the size of the largest class, with at most 5 times its real count as synthetic images.
+  Arms 1, 2 and 4 share the same path from image to tensor, so that arm 4 against arm 2 differs only in the source of the extra minority-class images. All arms use the 64 x 64 images upsampled to the encoder input size, the fine-tuning loop of section 4 (cross-entropy, the learning rate chosen for the encoder) and the step rule applied to the size of the arm's own training set. At 10 % labels this gives 300 steps for every RetinaMNIST arm and 660 (arms 1 to 3) against 870 (arm 4) steps for DermaMNIST. Protocol amendment A10 records these choices.
+- The synthetic bank is sampled from the EMA weights of the generator of the same dataset, fraction and seed, and is stored with its provenance (dataset, fraction, seed, regime, SHA-256 of the labelled indices, generator steps, guidance scale, sampling steps, minority classes). The driver checks that the indices in the generator's `run.json` equal the classifier's labelled subset. It refuses a bank that declares a split other than train, that contains a pixel-identical copy of a validation or test image, that has a class outside the minority set, or that exceeds the 5 x cap. Validation and test sets are real images only. Without `ddpm.pt` the driver prints a SKIP line for arm 4 and runs arms 1 to 3. `--dry-run` prints the plan without loading a model.
+- Each run writes `test_metrics.json` and `test_probs.npz` as the other fine-tuning runs do, plus `arm_info.json` (arm plan, class counts of the training set, bank provenance). The metrics, the single test evaluation per output directory and the seed and bootstrap rules are those of sections 4 and 5.
 
 ## 7. Interpretability
 

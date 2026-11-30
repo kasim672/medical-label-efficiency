@@ -1,8 +1,8 @@
 # Documentation index
 
 - [research_plan.md](research_plan.md): aim, compute estimate, phases, risks and outputs.
-- [experimental_protocol.md](experimental_protocol.md): pre-registered hypotheses, data audit, subsets, models, procedure, metrics, decision rules, amendment log (A1 to A9, including the core plan).
-- [methodology.md](methodology.md): what each module implements and the settings it uses.
+- [experimental_protocol.md](experimental_protocol.md): pre-registered hypotheses, data audit, subsets, models, procedure, metrics, decision rules, amendment log (A1 to A10, including the core plan and the reading of the augmentation arms).
+- [methodology.md](methodology.md): what each module implements and the settings it uses, including the augmentation arm driver (section 6).
 - [data_card.md](data_card.md): RetinaMNIST and DermaMNIST sources, splits, class counts, licences and leakage analysis.
 - [model_card.md](model_card.md): encoders, parameter counts, licences and measured throughput on random tensors.
 - [limitations.md](limitations.md): known threats to validity, use restrictions and licence table.
