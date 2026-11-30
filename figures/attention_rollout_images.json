@@ -1,0 +1,42 @@
+[
+ {
+  "dataset": "retinamnist",
+  "test_index": 107,
+  "label": 0
+ },
+ {
+  "dataset": "retinamnist",
+  "test_index": 203,
+  "label": 0
+ },
+ {
+  "dataset": "retinamnist",
+  "test_index": 337,
+  "label": 2
+ },
+ {
+  "dataset": "retinamnist",
+  "test_index": 253,
+  "label": 2
+ },
+ {
+  "dataset": "dermamnist",
+  "test_index": 540,
+  "label": 5
+ },
+ {
+  "dataset": "dermamnist",
+  "test_index": 1024,
+  "label": 5
+ },
+ {
+  "dataset": "dermamnist",
+  "test_index": 1702,
+  "label": 5
+ },
+ {
+  "dataset": "dermamnist",
+  "test_index": 1275,
+  "label": 2
+ }
+]

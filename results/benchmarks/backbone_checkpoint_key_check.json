@@ -1,0 +1,33 @@
+[
+ {
+  "name": "resnet50_in1k",
+  "encoder_keys_not_in_checkpoint": [],
+  "checkpoint_keys_not_in_encoder": [
+   "fc.bias",
+   "fc.weight"
+  ]
+ },
+ {
+  "name": "vits16_in21k",
+  "encoder_keys_not_in_checkpoint": [],
+  "checkpoint_keys_not_in_encoder": [
+   "head.bias",
+   "head.weight"
+  ]
+ },
+ {
+  "name": "dinov2_vits14",
+  "encoder_keys_not_in_checkpoint": [],
+  "checkpoint_keys_not_in_encoder": []
+ },
+ {
+  "name": "dinov2_vitb14",
+  "encoder_keys_not_in_checkpoint": [],
+  "checkpoint_keys_not_in_encoder": []
+ },
+ {
+  "name": "biomedclip_vitb16",
+  "encoder_keys_not_in_checkpoint": [],
+  "checkpoint_keys_not_in_encoder": []
+ }
+]

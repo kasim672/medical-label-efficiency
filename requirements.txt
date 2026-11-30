@@ -1,0 +1,18 @@
+# torch and torchvision are installed separately (CUDA wheel locally, CPU wheel in CI): torch==2.11.0, torchvision==0.26.0
+numpy==2.4.6
+pandas==3.1.0
+pillow==12.3.0
+pyyaml==6.0.3
+scipy==1.17.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+timm==1.0.30
+open-clip-torch==4.2.2
+ftfy==6.3.1
+regex==2026.9.29
+huggingface-hub==2.4.0
+safetensors==0.8.0
+tqdm==4.70.1
+torchmetrics==1.9.0
+torch-fidelity==0.4.0
+pytest==9.2.0

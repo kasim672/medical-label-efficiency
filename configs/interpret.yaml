@@ -1,0 +1,30 @@
+# Interpretability settings, mirrors docs/experimental_protocol.md section 9. No result was produced with them yet.
+gradcam:
+  target: predicted                # explanation is computed for the class predicted by the model
+  cnn_layer: layer4                # last residual stage of ResNet-50
+  vit_layer: blocks[-1].norm1, patch tokens folded to the patch grid   # the last block's output has zero gradient on patch tokens
+rollout:
+  discard_ratio: 0.0
+  fusion: mean over heads, residual added, rows renormalised
+faithfulness:
+  cell: 16                         # 14 x 14 grid of 16 px cells at 224 px, 196 steps
+  steps: null                      # null: one step per cell
+  deletion_baseline: mean          # dataset mean colour (the test-split mean, computed once)
+  insertion_baseline: gaussian_blur
+  blur_sigma: 8
+  n_random_orders: 3               # the reported quantity is the difference to the random-order mean
+sample:
+  n_images_per_dataset: 100        # test split, stratified by class, at least 10 per class, fixed seed
+  min_per_class: 10
+  seed: 0
+sanity_check:
+  full_reinitialisation: true
+  cascading_n_images: 20
+  statistic: spearman
+  fail_if_median_above: 0.5
+concepts:
+  k: 8
+  n_exemplars: 6
+  l2_normalise: true
+  n_images: 200
+  seed: 0

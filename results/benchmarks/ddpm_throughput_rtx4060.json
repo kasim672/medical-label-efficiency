@@ -1,0 +1,11 @@
+{
+ "gpu": "NVIDIA GeForce RTX 4060 (8 GB), shared with other jobs",
+ "input": "random tensors, batch 64, 64 x 64, 7 classes",
+ "steps": "30 (3 warm-up, 27 timed), one run each",
+ "unet_parameters_m": 19.41,
+ "results": [
+  {"mode": "bf16 autocast", "s_per_step": 0.362, "images_per_s": 176.8, "peak_vram_mb": 5726},
+  {"mode": "fp32", "s_per_step": 0.500, "images_per_s": 128.0, "peak_vram_mb": 6506}
+ ],
+ "note": "Measured on random tensors, not on a real training run. Sampling speed was not measured."
+}

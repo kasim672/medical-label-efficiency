@@ -1,0 +1,160 @@
+[
+ {
+  "dataset": "retinamnist",
+  "size": 64,
+  "file": "retinamnist_64.npz",
+  "bytes": 13200879,
+  "bytes_expected": 13200879,
+  "md5_ok": true,
+  "splits": {
+   "train": {
+    "n": 1080,
+    "n_expected": 1080,
+    "image_shape": [
+     64,
+     64,
+     3
+    ],
+    "dtype": "uint8",
+    "class_counts": [
+     486,
+     128,
+     206,
+     194,
+     66
+    ],
+    "label_min_max": [
+     0,
+     4
+    ]
+   },
+   "val": {
+    "n": 120,
+    "n_expected": 120,
+    "image_shape": [
+     64,
+     64,
+     3
+    ],
+    "dtype": "uint8",
+    "class_counts": [
+     54,
+     12,
+     28,
+     20,
+     6
+    ],
+    "label_min_max": [
+     0,
+     4
+    ]
+   },
+   "test": {
+    "n": 400,
+    "n_expected": 400,
+    "image_shape": [
+     64,
+     64,
+     3
+    ],
+    "dtype": "uint8",
+    "class_counts": [
+     174,
+     46,
+     92,
+     68,
+     20
+    ],
+    "label_min_max": [
+     0,
+     4
+    ]
+   }
+  },
+  "counts_match_official": true,
+  "exact_duplicates": {
+   "duplicate_groups": 0,
+   "groups_spanning_splits": 0,
+   "extra_copies": 0
+  }
+ },
+ {
+  "dataset": "retinamnist",
+  "size": 224,
+  "file": "retinamnist_224.npz",
+  "bytes": 127992567,
+  "bytes_expected": 127992567,
+  "md5_ok": true,
+  "splits": {
+   "train": {
+    "n": 1080,
+    "n_expected": 1080,
+    "image_shape": [
+     224,
+     224,
+     3
+    ],
+    "dtype": "uint8",
+    "class_counts": [
+     486,
+     128,
+     206,
+     194,
+     66
+    ],
+    "label_min_max": [
+     0,
+     4
+    ]
+   },
+   "val": {
+    "n": 120,
+    "n_expected": 120,
+    "image_shape": [
+     224,
+     224,
+     3
+    ],
+    "dtype": "uint8",
+    "class_counts": [
+     54,
+     12,
+     28,
+     20,
+     6
+    ],
+    "label_min_max": [
+     0,
+     4
+    ]
+   },
+   "test": {
+    "n": 400,
+    "n_expected": 400,
+    "image_shape": [
+     224,
+     224,
+     3
+    ],
+    "dtype": "uint8",
+    "class_counts": [
+     174,
+     46,
+     92,
+     68,
+     20
+    ],
+    "label_min_max": [
+     0,
+     4
+    ]
+   }
+  },
+  "counts_match_official": true,
+  "exact_duplicates": {
+   "duplicate_groups": 0,
+   "groups_spanning_splits": 0,
+   "extra_copies": 0
+  }
+ }
+]

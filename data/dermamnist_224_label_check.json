@@ -1,0 +1,8 @@
+{
+ "labels_identical_224_128_64": {
+  "train": true,
+  "val": true,
+  "test": true
+ },
+ "splits_regenerated_from_224_identical": true
+}

@@ -1,0 +1,85 @@
+# Backbone registry. Preprocessing is applied to 224x224 RGB inputs (MedMNIST+ size 224).
+# Images are resized only when the source size differs from input_size; no centre crop is used,
+# because the lesion or fundus content lies near the border.
+# params_m is filled by `python -m src.models.verify` (see results/benchmarks/backbone_parameters_and_licences.json).
+backbones:
+  resnet50_in1k:
+    source: timm
+    model_id: resnet50.a1_in1k
+    hf_repo: timm/resnet50.a1_in1k
+    family: cnn
+    feat_dim: 2048
+    input_size: 224
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+    interpolation: bicubic
+    licence: apache-2.0
+    ft_batch_size: 32
+  vits16_in21k:
+    source: timm
+    model_id: vit_small_patch16_224.augreg_in21k_ft_in1k
+    hf_repo: timm/vit_small_patch16_224.augreg_in21k_ft_in1k
+    family: vit
+    feat_dim: 384
+    input_size: 224
+    mean: [0.5, 0.5, 0.5]
+    std: [0.5, 0.5, 0.5]
+    interpolation: bicubic
+    licence: apache-2.0
+    ft_batch_size: 64
+  dinov2_vits14:
+    source: timm
+    model_id: vit_small_patch14_dinov2.lvd142m
+    hf_repo: timm/vit_small_patch14_dinov2.lvd142m
+    family: vit
+    feat_dim: 384
+    input_size: 224
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+    interpolation: bicubic
+    licence: apache-2.0
+    ft_batch_size: 64
+  dinov2_vitb14:
+    source: timm
+    model_id: vit_base_patch14_dinov2.lvd142m
+    hf_repo: timm/vit_base_patch14_dinov2.lvd142m
+    family: vit
+    feat_dim: 768
+    input_size: 224
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+    interpolation: bicubic
+    licence: apache-2.0
+    ft_batch_size: 32
+  biomedclip_vitb16:
+    # Vision tower of BiomedCLIP loaded through open_clip. Features are the 768-d class token
+    # before the 512-d projection (the projection is only used by the text-image contrast).
+    source: open_clip
+    model_id: hf-hub:microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224
+    hf_repo: microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224
+    family: vit
+    feat_dim: 768
+    input_size: 224
+    mean: [0.48145466, 0.4578275, 0.40821073]
+    std: [0.26862954, 0.26130258, 0.27577711]
+    interpolation: bicubic
+    licence: mit
+    ft_batch_size: 32
+  retfound_vitl16:
+    # RETFound MAE, colour fundus (RETFound_mae_natureCFP). Weights are gated and 3.95 GB, so they
+    # are NOT downloaded. Pass --weights /path/to/RETFound_mae_natureCFP.pth to enable.
+    # Architecture and preprocessing follow the official repository (models_vit.py, util/datasets.py):
+    # ViT-L/16, mean of patch tokens (no class token) followed by LayerNorm (fc_norm), ImageNet mean/std.
+    source: retfound
+    model_id: vit_large_patch16_224
+    hf_repo: YukunZhou/RETFound_mae_natureCFP
+    family: vit
+    feat_dim: 1024
+    input_size: 224
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+    interpolation: bicubic
+    licence: "UNVERIFIED for weights; the code repository is CC BY-NC 4.0"
+    ft_batch_size: 8
+    ft_grad_checkpointing: true
+    weights_required: true

@@ -1,0 +1,107 @@
+{
+ "gpu": "NVIDIA GeForce RTX 4060",
+ "results": [
+  {
+   "name": "resnet50_in1k",
+   "mode": "extract_fp16",
+   "batch": 128,
+   "steps": 20,
+   "img_per_s": 1007.5418887263672,
+   "peak_vram_gb": 0.839816704
+  },
+  {
+   "name": "resnet50_in1k",
+   "mode": "finetune_bf16",
+   "batch": 32,
+   "steps": 20,
+   "img_per_s": 290.347047607057,
+   "peak_vram_gb": 1.89471744,
+   "grad_checkpointing": false
+  },
+  {
+   "name": "vits16_in21k",
+   "mode": "extract_fp16",
+   "batch": 128,
+   "steps": 20,
+   "img_per_s": 1654.9994913583323,
+   "peak_vram_gb": 0.493706752
+  },
+  {
+   "name": "vits16_in21k",
+   "mode": "finetune_bf16",
+   "batch": 64,
+   "steps": 20,
+   "img_per_s": 430.48001483067566,
+   "peak_vram_gb": 2.62250496,
+   "grad_checkpointing": false
+  },
+  {
+   "name": "dinov2_vits14",
+   "mode": "extract_fp16",
+   "batch": 128,
+   "steps": 20,
+   "img_per_s": 1129.7724360572868,
+   "peak_vram_gb": 0.58753792
+  },
+  {
+   "name": "dinov2_vits14",
+   "mode": "finetune_bf16",
+   "batch": 64,
+   "steps": 20,
+   "img_per_s": 310.4259339331102,
+   "peak_vram_gb": 3.574627328,
+   "grad_checkpointing": false
+  },
+  {
+   "name": "dinov2_vitb14",
+   "mode": "extract_fp16",
+   "batch": 128,
+   "steps": 20,
+   "img_per_s": 404.40576230718267,
+   "peak_vram_gb": 1.25044224
+  },
+  {
+   "name": "dinov2_vitb14",
+   "mode": "finetune_bf16",
+   "batch": 32,
+   "steps": 20,
+   "img_per_s": 109.61282261430354,
+   "peak_vram_gb": 4.708515328,
+   "grad_checkpointing": false
+  },
+  {
+   "name": "biomedclip_vitb16",
+   "mode": "extract_fp16",
+   "batch": 128,
+   "steps": 20,
+   "img_per_s": 574.485462558083,
+   "peak_vram_gb": 1.065663488
+  },
+  {
+   "name": "biomedclip_vitb16",
+   "mode": "finetune_bf16",
+   "batch": 32,
+   "steps": 20,
+   "img_per_s": 149.60556552825219,
+   "peak_vram_gb": 3.746953728,
+   "grad_checkpointing": false
+  },
+  {
+   "name": "retfound_vitl16",
+   "mode": "extract_fp16",
+   "batch": 128,
+   "steps": 20,
+   "img_per_s": 180.57930416424344,
+   "peak_vram_gb": 2.138312704
+  },
+  {
+   "name": "retfound_vitl16",
+   "mode": "finetune_bf16",
+   "batch": 8,
+   "steps": 20,
+   "img_per_s": 27.53551530239029,
+   "peak_vram_gb": 6.092663808,
+   "grad_checkpointing": true
+  }
+ ]
+}
