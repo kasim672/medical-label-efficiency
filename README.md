@@ -177,7 +177,7 @@ Throughput was measured once per model on random tensors (20 steps, RTX 4060 8 G
 | DINOv2 ViT-S/14 | 21.63 M | 224 x 224 | Apache 2.0 | 1,130 | 64 | 310 | 3.57 |
 | DINOv2 ViT-B/14 | 85.72 M | 224 x 224 | Apache 2.0 | 404 | 32 | 110 | 4.71 |
 | BiomedCLIP vision tower, ViT-B/16 | 85.80 M | 224 x 224 | MIT | 574 | 32 | 150 | 3.75 |
-| RETFound ViT-L/16 (random initialisation, gradient checkpointing) | about 304 M (standard ViT-L) | 224 x 224 | reported CC BY-NC 4.0, UNVERIFIED | 181 | 8 | 27.5 | 6.09 |
+| RETFound ViT-L/16 (random initialisation, gradient checkpointing) | about 304 M (standard ViT-L) | 224 x 224 | reported as CC BY-NC 4.0 | 181 | 8 | 27.5 | 6.09 |
 | Class-conditional DDPM U-Net (trained from scratch) | 19.41 M | 64 x 64 | MIT (this repository) | n/a (generator) | 64 | 177 (bf16 training) | 5.73 |
 
 The RETFound row measures the architecture with random weights. The weights (3.95 GB, gated on Hugging Face) are not part of the repository; RETFound runs load them from a local file passed with `--weights`. Details are in [docs/model_card.md](docs/model_card.md).
@@ -303,7 +303,7 @@ tests/          unit and data-dependent tests
 
 Literature review: [docs/literature_review.md](docs/literature_review.md). Bibliography: [docs/references.bib](docs/references.bib).
 
-Licences: code MIT. Data and model weights keep their own licences: RetinaMNIST CC BY 4.0 (MedMNIST) with upstream DeepDRiD CC BY-SA 4.0; DermaMNIST CC BY-NC 4.0; timm ResNet-50, ViT-S/16 and DINOv2 weights Apache 2.0; BiomedCLIP MIT; RETFound weights UNVERIFIED (reported as CC BY-NC 4.0, login required). Required data citations are listed in the data card.
+Licences: code MIT. Data and model weights keep their own licences: RetinaMNIST CC BY 4.0 (MedMNIST) with upstream DeepDRiD CC BY-SA 4.0; DermaMNIST CC BY-NC 4.0; timm ResNet-50, ViT-S/16 and DINOv2 weights Apache 2.0; BiomedCLIP MIT; RETFound weights reported as CC BY-NC 4.0 (login required). Required data citations are listed in the data card.
 
 ## 12. Citation and licence
 
