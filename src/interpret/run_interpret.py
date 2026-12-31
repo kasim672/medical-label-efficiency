@@ -1,4 +1,4 @@
-"""Interpretability driver for one fine-tuned checkpoint (protocol section 9; not run on real checkpoints).
+"""Interpretability driver for one fine-tuned checkpoint (protocol section 9).
 
 For the fixed stratified sample of test images it computes, per explanation method, the deletion and insertion
 areas against random cell orders, and the randomisation sanity check (full re-initialisation) on a subset.

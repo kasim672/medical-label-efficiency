@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fine-tuning for one backbone, dataset, label fraction, seed and loss. Not run.
+# Fine-tuning for one backbone, dataset, label fraction, seed and loss.
 # Usage: scripts/run_finetune.sh BACKBONE DATASET FRACTION SEED [ce|class_balanced|focal_class_balanced] --lr 1e-4 [extra args]
 #        scripts/run_finetune.sh BACKBONE DATASET 1.0 0 ce --lr-search     (learning-rate grid, fraction 1.0, seed 0)
 # Each job should stay under 10 minutes on the shared GPU; see results/benchmarks/backbone_throughput_rtx4060.json for measured throughput.

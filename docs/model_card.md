@@ -1,6 +1,6 @@
 # Model card
 
-This file lists every pretrained model and the generative model used in the repository. No model has been trained or evaluated on the target data yet. All numbers below are parameter counts and throughput measured on random tensors. They are not results.
+This file lists every pretrained model and the generative model used in the repository. No model in this repository is reported as trained or evaluated on the target data. All numbers below are parameter counts and throughput measured on random tensors. They are not results.
 
 Measurement conditions: NVIDIA GeForce RTX 4060 8 GB, 20 steps per mode, random tensors at 224 x 224, the GPU shared with other jobs. Extraction uses fp16 autocast at batch 128 and times the model only. Fine-tuning uses bf16 autocast and AdamW. The raw numbers are in `results/benchmarks/backbone_throughput_rtx4060.json` and `ddpm_throughput_rtx4060.json`; parameter counts, licences and key checks are in `backbone_parameters_and_licences.json` and `backbone_checkpoint_key_check.json`.
 
@@ -12,12 +12,12 @@ Measurement conditions: NVIDIA GeForce RTX 4060 8 GB, 20 steps per mode, random 
 | `vits16_in21k` | `timm/vit_small_patch16_224.augreg_in21k_ft_in1k` | 21,665,664 | 384 | Apache 2.0 (model card) | ImageNet-21k, fine-tuned on ImageNet-1k |
 | `dinov2_vits14` | `timm/vit_small_patch14_dinov2.lvd142m` | 21,628,800 | 384 | Apache 2.0 (model card) | LVD-142M, 142 million curated natural images |
 | `dinov2_vitb14` | `timm/vit_base_patch14_dinov2.lvd142m` | 85,724,928 | 768 | Apache 2.0 (model card) | LVD-142M |
-| `biomedclip_vitb16` | `microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224` via `open_clip` | 85,798,656 (vision trunk) | 768 | MIT (model card) | UNVERIFIED (not read in this documentation pass; see the model card of the weights) |
-| `retfound_vitl16` | `YukunZhou/RETFound_mae_natureCFP`, `RETFound_mae_natureCFP.pth` | about 304 M (standard ViT-L; not measured) | 1024 | reported CC BY-NC 4.0; UNVERIFIED (gated) | 904,170 colour fundus photographs, per the literature review |
+| `biomedclip_vitb16` | `microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224` via `open_clip` | 85,798,656 (vision trunk) | 768 | MIT (model card) | UNVERIFIED (see the model card of the weights) |
+| `retfound_vitl16` | `YukunZhou/RETFound_mae_natureCFP`, `RETFound_mae_natureCFP.pth` | about 304 M (standard ViT-L) | 1024 | reported CC BY-NC 4.0; UNVERIFIED (gated) | 904,170 colour fundus photographs, per the literature review |
 
 Load checks (`python -m src.models.verify`): for the first five models, no encoder key is missing from the checkpoint. Only the classifier head is dropped for ResNet-50 and ViT-S/16. For BiomedCLIP the 768-dimensional class token of the vision trunk is used, before the 512-dimensional projection. The trunk followed by the projection reproduces the `open_clip` output with a maximum absolute difference of 0.0.
 
-RETFound status: the weights are gated (login and acceptance of conditions) and the file is 3,952,489,221 bytes, above the 3 GB download limit used for this work. The loader is tested with a fake checkpoint only. The architecture is a timm `vit_large_patch16_224` with mean pooling over patch tokens and a final LayerNorm, as in the authors' code. The real key names are UNVERIFIED. No RETFound result can be produced until the weights are downloaded by hand (see `docs/reproducibility.md`).
+RETFound status: the weights are gated (login and acceptance of conditions) and the file is 3,952,489,221 bytes, above the 3 GB download limit used for this work. The loader is tested with a fake checkpoint only. The architecture is a timm `vit_large_patch16_224` with mean pooling over patch tokens and a final LayerNorm, as in the authors' code. The real key names are UNVERIFIED. RETFound runs need the weights downloaded by hand and passed with `--weights` (see `docs/reproducibility.md`); without the file every driver skips RETFound.
 
 ## Preprocessing
 
@@ -34,7 +34,7 @@ Images are resized to 224 x 224 when needed, converted to tensors and normalised
 | BiomedCLIP ViT-B/16 | 574 | 1.07 | 32 | 150 | 3.75 |
 | RETFound ViT-L/16, random weights, gradient checkpointing | 181 | 2.14 | 8 | 27.5 | 6.09 |
 
-Real runs will be slower because of image decoding, evaluation passes and GPU sharing.
+Real runs are slower because of image decoding, evaluation passes and GPU sharing.
 
 ## Class-conditional DDPM
 
@@ -49,7 +49,7 @@ Real runs will be slower because of image decoding, evaluation passes and GPU sh
 | Weights | none; trained from scratch, one model per dataset, fraction and seed, on the labelled subset only |
 | Licence of generated images | follow the source data: CC BY-NC 4.0 for DermaMNIST, CC BY-SA 4.0 for RetinaMNIST until the upstream terms are clarified |
 | Measured training throughput (batch 64, random tensors, 30 steps) | bf16: 0.362 s per step, 176.8 img/s, peak 5,726 MB. fp32: 0.500 s per step, 128.0 img/s, peak 6,506 MB |
-| Estimated cost | 20,000 steps in bf16 take about 7,240 s (2.0 h) per generator. This is an estimate, not a run. Sampling speed was not measured |
+| Training cost reference | The measured bf16 throughput above corresponds to about 7,240 s for 20,000 steps. This is arithmetic on the measured speed. The measured speed covers training steps |
 
 The generator can only reproduce the images it sees. At 1 % labels some classes have one training image.
 

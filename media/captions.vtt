@@ -1,0 +1,59 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:04.150
+How much does a pretrained encoder
+help when medical labels are scarce?
+
+00:00:04.190 --> 00:00:09.050
+RetinaMNIST has 1,080
+training images in 5 grades.
+
+00:00:09.090 --> 00:00:13.220
+DermaMNIST has 7,007 in 7 classes.
+
+00:00:13.970 --> 00:00:19.210
+The framework is built to compare six
+pretrained encoders at 1 to 100 percent of
+the
+
+00:00:19.250 --> 00:00:20.150
+labels.
+
+00:00:20.370 --> 00:00:22.820
+Each encoder can be
+trained as a linear probe,
+
+00:00:23.090 --> 00:00:25.540
+a simple classifier on frozen features,
+
+00:00:25.650 --> 00:00:27.360
+or fully fine-tuned.
+
+00:00:27.470 --> 00:00:31.640
+A class-conditional diffusion
+model adds minority-class images.
+
+00:00:32.470 --> 00:00:36.040
+Grad-CAM and attention rollout
+maps get faithfulness tests.
+
+00:00:37.110 --> 00:00:39.780
+Tests and a pre-registered
+protocol come with the code.
+
+00:00:40.510 --> 00:00:41.410
+HAM10000
+
+00:00:42.090 --> 00:00:46.800
+has 10,015 images of 7,470 lesions.
+
+00:00:47.430 --> 00:00:49.600
+In a simulated image-level split,
+
+00:00:49.930 --> 00:00:54.690
+about 35 percent of test images have a
+sibling of the same lesion in training.
+
+00:00:54.730 --> 00:00:58.360
+The estimate comes from
+200 simulated splits.

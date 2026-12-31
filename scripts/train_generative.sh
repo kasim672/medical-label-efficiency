@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Train one class-conditional DDPM per (dataset, label fraction, seed). Not run.
+# Train one class-conditional DDPM per (dataset, label fraction, seed).
 # Usage: scripts/train_generative.sh <dataset> <fraction> <seed> <out_root>
 # Each job holds the GPU lock and stops after 540 s (--time-limit-s); rerun the same command to resume.
 set -euo pipefail

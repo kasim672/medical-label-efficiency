@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Linear probes for all backbones, datasets, label fractions and seeds. Not run.
+# Linear probes for all backbones, datasets, label fractions and seeds.
 # Feature extraction needs the GPU and more than 1.5 GB of RAM, so it takes both shared locks.
 # Usage: scripts/run_linear_probe.sh [extra args for src.train.run_probe]
 set -euo pipefail

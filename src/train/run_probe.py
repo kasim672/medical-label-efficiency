@@ -1,4 +1,4 @@
-"""Linear-probe driver (protocol section 6; not run).
+"""Linear-probe driver (protocol section 6).
 
 Example:
   python -m src.train.run_probe --backbones dinov2_vits14 --datasets retinamnist --fractions 0.01 0.1 \

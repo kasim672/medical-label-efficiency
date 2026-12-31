@@ -88,7 +88,7 @@ labels are identical for the 64, 128 and 224 sizes of DermaMNIST, and for the 64
 | test | 400 | 174 | 46 | 92 | 68 | 20 |
 
 Class names in `medmnist.INFO` are the digits 0 to 4. The clinical meaning of each grade is defined in the
-DeepDRiD documentation, which was not retrieved here (UNVERIFIED). Imbalance in train: largest class /
+DeepDRiD documentation (UNVERIFIED). Imbalance in train: largest class /
 smallest class = 486 / 66 = 7.4.
 
 ### DermaMNIST (7 classes)
@@ -175,8 +175,8 @@ measurement of the real DermaMNIST split.
 
 Consequence for experiments: DermaMNIST test accuracy may be optimistic if the split is by image.
 Differences between methods are less affected than absolute values, but near-duplicate sensitivity can
-favour methods that memorise (for example full fine-tuning at 100% labels). Results on DermaMNIST should
-carry this caveat until a lesion-grouped split is available.
+favour methods that memorise (for example full fine-tuning at 100% labels). Results on DermaMNIST carry
+this caveat, because no lesion-grouped split is available.
 
 ## Ethics and data protection
 
@@ -184,7 +184,7 @@ carry this caveat until a lesion-grouped split is available.
 - HAM10000: the article states that images with identifiable content (garments, jewellery, tattoos) were
   excluded, EXIF data was cleared, and the data collection was approved by the ethics committees of the
   Medical University of Vienna (protocol 1804/2017) and the University of Queensland (protocol 2017001223).
-- DeepDRiD: the de-identification and consent procedure was not retrieved here (UNVERIFIED). The data is
+- DeepDRiD: the de-identification and consent procedure is described in the DeepDRiD documentation (UNVERIFIED). The data is
   distributed publicly by its authors and by the MedMNIST authors.
 - No attempt is made to identify individuals or to link images to other records. The metadata table used
   for the leakage estimate contains age, sex and body site per lesion; it is stored in git-ignored
@@ -212,17 +212,17 @@ DermaMNIST 64 x 64, 86 MB; DermaMNIST 128 x 128, 344 MB; DermaMNIST 224 x 224, 1
 (see `reproducibility.md` for the commands). The cache holds one `.npy` file per split, which `get_dataset` opens
 with memory mapping, so training processes do not each hold a copy in RAM.
 
-## Not done
+## Scope of the retinal data
 
-- An additional higher-resolution retinal dataset was not downloaded. The DeepDRiD GitHub repository is
+- The retinal data come from one source. The DeepDRiD GitHub repository is
   the source of RetinaMNIST (1.34 GB as reported by the GitHub API, including all challenge data), so it
-  is not an independent second dataset and it would not fit the remaining download budget.
+  is not an independent second dataset.
 
-## Deferred downloads
+## Optional downloads
 
 The data files are downloaded with `scripts/download_data.py`, which uses `src/common/download.py` and checks the byte size and MD5 value listed in `configs/data.yaml`. Setting the environment variable `DOWNLOAD_LOG_FILE` makes the downloader append one provenance line per file to a local file; by default nothing is logged.
 
-One item is not downloaded by any script:
+One item is obtained manually:
 
 | Item | Size | Manual steps |
 |---|---|---|

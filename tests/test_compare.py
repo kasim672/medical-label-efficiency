@@ -39,3 +39,13 @@ def test_load_runs(tmp_path):
     assert len(ps) == 2 and np.array_equal(yy, y)
     with pytest.raises(FileNotFoundError):
         load_runs(str(tmp_path / "none*.npz"))
+
+
+def test_macro_f1_metric_for_h4():
+    rng = np.random.default_rng(2)
+    y = np.repeat(np.arange(3), 100)
+    a = [_probs(y, 0.9, 3, rng) for _ in range(3)]
+    b = [_probs(y, 0.6, 3, rng) for _ in range(3)]
+    r = paired_comparison(y, a, b, min_diff=0.02, n_boot=200, metric="macro_f1")
+    assert r["metric"] == "macro_f1" and r["d"] > 0.2 and r["supported"]
+    assert paired_comparison(y, a, b, n_boot=200)["metric"] == "balanced_accuracy"

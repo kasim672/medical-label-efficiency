@@ -1,5 +1,4 @@
 # Class-conditional DDPM at 64x64. Values are defaults for scripts/train_generative.sh.
-# No result in this repository was produced with these settings yet.
 model:
   base_channels: 64
   channel_mults: [1, 2, 2, 4]

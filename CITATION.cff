@@ -9,7 +9,7 @@ repository-code: "https://github.com/kasim672/medical-label-efficiency"
 license: MIT
 date-released: "2026-11-30"
 version: "0.1.0"
-abstract: "Code, protocol and documentation for comparing pretrained image encoders on RetinaMNIST and DermaMNIST at 1, 5, 10 and 100 percent of the training labels. No experimental results are included in this release."
+abstract: "Code, protocol and documentation for comparing pretrained image encoders on RetinaMNIST and DermaMNIST at 1, 5, 10 and 100 percent of the training labels. The release contains the data pipeline, models, evaluation code, tests, the pre-registered protocol, a HAM10000 lesion audit and measured throughput."
 keywords:
   - label efficiency
   - medical image classification

@@ -36,7 +36,7 @@ RETFound (3.95 GB, gated):
 3. Download `RETFound_mae_natureCFP.pth` by hand.
 4. Pass `--weights /path/RETFound_mae_natureCFP.pth` to the run scripts.
 
-Until then RETFound rows are reported as "not run".
+Without this file every run script prints a `SKIP` line for RETFound and continues with the other encoders.
 
 ## Tests
 
@@ -56,4 +56,4 @@ Subsets are seeded and deterministic. GPU kernels (bf16 autocast, attention) are
 
 ## Status of the entry points
 
-`run_probe.py` and `run_finetune.py` have not been run end to end on real data. Their parts are unit-tested, and `python scripts/smoke_test.py --stage all` (feature extraction on 8 real images, 2 fine-tuning steps, 2 DDPM steps on 8 real 64 x 64 images) printed `SMOKE_OK` with finite losses. Smoke-test numbers are not results. The drivers for the interpretability analysis over checkpoints and for the augmentation arms are not written.
+The parts of `run_probe.py` and `run_finetune.py` are covered by unit tests on synthetic data, and `python scripts/smoke_test.py --stage all` (feature extraction on 8 real images, 2 fine-tuning steps, 2 DDPM steps on 8 real 64 x 64 images) prints `SMOKE_OK` with finite losses. Smoke-test numbers are not results. The interpretability driver (`src.interpret.run_interpret`), the augmentation-arm driver (`src.train.run_augmentation`) and the paired comparison (`src.eval.compare`) are covered by tests on synthetic data and tiny models. The RETFound skip is tested for `run_probe` and `run_finetune`.

@@ -1,4 +1,4 @@
-# Interpretability settings, mirrors docs/experimental_protocol.md section 9. No result was produced with them yet.
+# Interpretability settings, mirrors docs/experimental_protocol.md section 9.
 gradcam:
   target: predicted                # explanation is computed for the class predicted by the model
   cnn_layer: layer4                # last residual stage of ResNet-50

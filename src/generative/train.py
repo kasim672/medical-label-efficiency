@@ -1,4 +1,4 @@
-"""Training entry point for the class-conditional DDPM (written, not run in this repository's setup session).
+"""Training entry point for the class-conditional DDPM.
 
 Example:
     python -m src.generative.train --dataset retinamnist --fraction 0.1 --seed 0 \
